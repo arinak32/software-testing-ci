@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в систему</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>Вход в систему</h1>
+    <p class="hint">Тестовая учётная запись: student / Qwerty123</p>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Логин</label>
+        <input type="text" id="username" name="username" autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" autocomplete="current-password">
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Запомнить меня</label>
+      </div>
+
+      <p class="error" id="errorMessage" role="alert"></p>
+
+      <button type="submit" id="loginButton" data-testid="login-button">Войти</button>
+    </form>
+
+    <div class="links">
+      <a href="#" class="link">Забыли пароль?</a>
+      <a href="#" class="link">Регистрация</a>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

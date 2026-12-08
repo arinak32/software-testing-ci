@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обратная связь</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="panel">
+    <h1>Обратная связь</h1>
+    <p class="hint">Поля со звёздочкой обязательны</p>
+
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Имя *</label>
+        <input type="text" id="name" name="name" placeholder="Например, Анна">
+        <span class="error" id="nameError"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com">
+        <span class="error" id="emailError"></span>
+      </div>
+
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" placeholder="+7 900 123-45-67">
+        <span class="error" id="phoneError"></span>
+      </div>
+
+      <div class="field">
+        <label for="topic">Тема обращения *</label>
+        <select id="topic" name="topic">
+          <option value="">Выберите тему</option>
+          <option value="question">Вопрос</option>
+          <option value="cooperation">Сотрудничество</option>
+          <option value="complaint">Жалоба</option>
+          <option value="other">Другое</option>
+        </select>
+        <span class="error" id="topicError"></span>
+      </div>
+
+      <div class="field">
+        <label for="message">Сообщение *</label>
+        <textarea id="message" name="message" rows="4" placeholder="От 10 до 1000 символов"></textarea>
+        <span class="error" id="messageError"></span>
+      </div>
+
+      <div class="field">
+        <div class="checkbox-row">
+          <input type="checkbox" id="agree" name="agree">
+          <label for="agree">Согласен на обработку персональных данных *</label>
+        </div>
+        <span class="error" id="agreeError"></span>
+      </div>
+
+      <button type="submit" id="submitButton">Отправить</button>
+    </form>
+
+    <p class="success" id="successMessage" role="status"></p>
+  </main>
+
+  <script src="contact.js"></script>
+</body>
+</html>

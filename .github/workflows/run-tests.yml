@@ -1,0 +1,71 @@
+# ЛР9: автоматический запуск автотестов при каждом push и pull request.
+# Для каждой лабораторной (3–6) запускается отдельная задача (job) в матрице:
+# ОС Ubuntu → Python 3.12 → установка зависимостей → pytest → отчёт.
+
+name: Run tests
+
+on:
+  push:                 # при каждом push в любую ветку
+  pull_request:         # при создании/обновлении pull request
+  workflow_dispatch:    # ручной запуск кнопкой «Run workflow»
+
+jobs:
+  tests:
+    name: ${{ matrix.title }}
+    runs-on: ubuntu-latest          # операционная система виртуальной машины
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false              # если упала одна лаба, остальные всё равно проверяются
+      matrix:
+        include:
+          - project: laba3_po
+            title: "ЛР3 — UI-тесты входа (Selenium)"
+          - project: laba4_po
+            title: "ЛР4 — UI-тесты формы, Page Object (Selenium)"
+          - project: laba5_po
+            title: "ЛР5 — API-тесты (requests)"
+          - project: laba6_po
+            title: "ЛР6 — модульные тесты калькулятора"
+
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}   # все команды выполняются в папке лабы
+
+    env:
+      HEADLESS: "1"                 # браузер в Selenium-тестах запускается без окна
+
+    steps:
+      - name: Получение кода из репозитория
+        uses: actions/checkout@v7
+
+      - name: Установка Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ${{ matrix.project }}/requirements.txt
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Версии окружения
+        run: |
+          python --version
+          pip list
+          google-chrome --version || true
+
+      - name: Запуск тестов (pytest)
+        run: |
+          # Для Selenium-тестов используем ChromeDriver, который уже есть на сервере GitHub
+          if [ -n "$CHROMEWEBDRIVER" ]; then export DRIVER_PATH="$CHROMEWEBDRIVER/chromedriver"; fi
+          pytest --junitxml=report.xml
+
+      - name: Сохранение отчёта о тестах
+        if: always()                # отчёт сохраняется, даже если тесты упали
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.project }}
+          path: ${{ matrix.project }}/report.xml
